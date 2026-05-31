@@ -3,6 +3,7 @@ import SwiftUI
 struct BrewDetailView: View {
     let item: BrewPackage
     @Environment(AppState.self) private var appState
+    @Environment(MonitorService.self) private var monitorService
 
     private var lang: AILanguage { appState.aiLanguage }
     private var entityKey: String { "brew:\(item.name)" }
@@ -45,6 +46,9 @@ struct BrewDetailView: View {
             VStack(spacing: 12) {
                 header.bentoBlock()
                 infoSection.bentoBlock()
+                if monitorService.sessions[entityKey] != nil {
+                    MonitorLogView(entityKey: entityKey).bentoBlock()
+                }
                 AIReportView(entityKey: entityKey, blocks: blocks).bentoBlock()
             }
             .padding(16)
@@ -68,6 +72,15 @@ struct BrewDetailView: View {
 
             Spacer()
 
+            MonitorButton(
+                entityKey: entityKey,
+                displayName: item.name,
+                capability: item.monitorCapability,
+                lang: lang,
+                brewPackageName: item.name,
+                brewIsCask: item.isCask
+            )
+
             TagView(
                 text: item.isCask ? L10n.t(L10n.cask, lang) : L10n.t(L10n.formula, lang),
                 color: item.isCask ? .purple : .primary
@@ -87,6 +100,13 @@ struct BrewDetailView: View {
                     title: L10n.t(L10n.type, lang),
                     value: item.isCask ? L10n.t(L10n.caskDesc, lang) : L10n.t(L10n.formulaDesc, lang)
                 )
+
+                if let date = item.installedDate {
+                    InfoBlock(
+                        title: L10n.t(L10n.dateInstalled, lang),
+                        value: date.formatted(date: .abbreviated, time: .shortened)
+                    )
+                }
             }
         }
     }

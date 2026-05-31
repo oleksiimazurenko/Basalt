@@ -4,6 +4,7 @@ import AppKit
 struct PortDetailView: View {
     let item: ListeningPort
     @Environment(AppState.self) private var appState
+    @Environment(MonitorService.self) private var monitorService
     @Environment(\.dismiss) private var dismiss
     @State private var showKillConfirm = false
     @State private var killResult: KillResult?
@@ -93,6 +94,10 @@ struct PortDetailView: View {
             VStack(spacing: 12) {
                 header.bentoBlock()
                 infoSection.bentoBlock()
+
+                if monitorService.sessions[entityKey] != nil {
+                    MonitorLogView(entityKey: entityKey).bentoBlock()
+                }
 
                 if let info = processInfo, info.isEmpty {
                     deepResearchPrompt.bentoBlock()
@@ -220,6 +225,15 @@ struct PortDetailView: View {
                 withAnimation(.easeInOut(duration: 0.15)) { killHovered = hovering }
                 if hovering { NSCursor.pointingHand.push() } else { NSCursor.pop() }
             }
+
+            MonitorButton(
+                entityKey: entityKey,
+                displayName: "\(item.process):\(item.port)",
+                capability: item.monitorCapability,
+                lang: lang,
+                resolvePID: { Int32(item.pid) ?? nil },
+                processName: item.process
+            )
         }
     }
 
@@ -233,6 +247,13 @@ struct PortDetailView: View {
                 InfoBlock(title: "PID", value: item.pid, mono: true)
                 InfoBlock(title: L10n.t(L10n.port, lang), value: item.port, mono: true)
                 InfoBlock(title: L10n.t(L10n.address, lang), value: item.address, color: .secondary, mono: true)
+
+                if let date = item.processStartDate {
+                    InfoBlock(
+                        title: L10n.t(L10n.dateStarted, lang),
+                        value: date.formatted(date: .abbreviated, time: .shortened)
+                    )
+                }
             }
 
             if let info = processInfo {

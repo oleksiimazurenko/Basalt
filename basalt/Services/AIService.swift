@@ -96,6 +96,8 @@ enum AIService {
                     continue
                 }
                 throw AIError.rateLimited
+            case .unauthorized:
+                throw AIError.apiError(statusCode: 401, body: "Unauthorized — check your API key")
             }
         }
 
@@ -105,9 +107,23 @@ enum AIService {
     private enum RequestResult {
         case success(String)
         case rateLimited(retryAfter: Double?)
+        case unauthorized
+    }
+
+    private static var isAnthropic: (AISettings) -> Bool = { settings in
+        settings.endpoint.contains("api.anthropic.com")
     }
 
     private static func sendRequest(prompt: String, language: AILanguage, brief: Bool, settings: AISettings) async throws -> RequestResult {
+        if isAnthropic(settings) {
+            return try await sendAnthropicRequest(prompt: prompt, language: language, brief: brief, settings: settings)
+        }
+        return try await sendOpenAIRequest(prompt: prompt, language: language, brief: brief, settings: settings)
+    }
+
+    // MARK: - OpenAI-compatible format
+
+    private static func sendOpenAIRequest(prompt: String, language: AILanguage, brief: Bool, settings: AISettings) async throws -> RequestResult {
         guard let url = URL(string: settings.endpoint) else {
             throw AIError.apiError(statusCode: 0, body: "Invalid endpoint URL: \(settings.endpoint)")
         }
@@ -129,8 +145,11 @@ enum AIService {
 
         let (data, response) = try await URLSession.shared.data(for: request)
 
+        if let http = response as? HTTPURLResponse, http.statusCode == 401 {
+            return .unauthorized
+        }
+
         if let http = response as? HTTPURLResponse, http.statusCode == 429 {
-            // Parse "retry after" from response if available
             let retryAfter = http.value(forHTTPHeaderField: "Retry-After").flatMap(Double.init)
             return .rateLimited(retryAfter: retryAfter)
         }
@@ -151,6 +170,58 @@ enum AIService {
            let message = choices.first?["message"] as? [String: Any],
            let content = message["content"] as? String {
             return .success(content)
+        }
+
+        let raw = String(data: data, encoding: .utf8) ?? "empty"
+        throw AIError.unexpectedResponse(raw)
+    }
+
+    // MARK: - Anthropic Messages API
+
+    private static func sendAnthropicRequest(prompt: String, language: AILanguage, brief: Bool, settings: AISettings) async throws -> RequestResult {
+        guard let url = URL(string: settings.endpoint) else {
+            throw AIError.apiError(statusCode: 0, body: "Invalid endpoint URL: \(settings.endpoint)")
+        }
+
+        var request = URLRequest(url: url, timeoutInterval: 60)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue(settings.apiKey, forHTTPHeaderField: "x-api-key")
+        request.setValue("2023-06-01", forHTTPHeaderField: "anthropic-version")
+
+        let body: [String: Any] = [
+            "model": settings.model,
+            "max_tokens": 1024,
+            "system": systemPrompt(language: language, brief: brief),
+            "messages": [
+                ["role": "user", "content": prompt],
+            ],
+        ]
+
+        request.httpBody = try JSONSerialization.data(withJSONObject: body)
+
+        let (data, response) = try await URLSession.shared.data(for: request)
+
+        if let http = response as? HTTPURLResponse, http.statusCode == 401 {
+            return .unauthorized
+        }
+
+        if let http = response as? HTTPURLResponse, http.statusCode == 429 {
+            let retryAfter = http.value(forHTTPHeaderField: "Retry-After").flatMap(Double.init)
+            return .rateLimited(retryAfter: retryAfter)
+        }
+
+        if let http = response as? HTTPURLResponse, !(200...299).contains(http.statusCode) {
+            let body = String(data: data, encoding: .utf8) ?? "unknown"
+            throw AIError.apiError(statusCode: http.statusCode, body: body)
+        }
+
+        // Anthropic response: { "content": [{ "type": "text", "text": "..." }] }
+        if let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+           let content = json["content"] as? [[String: Any]],
+           let first = content.first,
+           let text = first["text"] as? String {
+            return .success(text)
         }
 
         let raw = String(data: data, encoding: .utf8) ?? "empty"

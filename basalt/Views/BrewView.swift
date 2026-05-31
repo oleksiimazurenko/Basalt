@@ -2,6 +2,7 @@ import SwiftUI
 
 struct BrewView: View {
     @Environment(AppState.self) private var appState
+    @Environment(MonitorService.self) private var monitorService
     @State private var searchText = ""
     @State private var showCasksOnly = false
 
@@ -67,7 +68,8 @@ struct BrewView: View {
                             BrewCard(
                                 item: pkg,
                                 lang: lang,
-                                isAnalyzed: appState.isAnalyzed("brew:\(pkg.name)")
+                                isAnalyzed: appState.isAnalyzed("brew:\(pkg.name)"),
+                                isMonitoring: monitorService.isMonitoring("brew:\(pkg.name)")
                             )
                         }
                         .buttonStyle(.plain)
@@ -86,6 +88,7 @@ private struct BrewCard: View {
     let item: BrewPackage
     let lang: AILanguage
     let isAnalyzed: Bool
+    var isMonitoring: Bool = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -101,12 +104,18 @@ private struct BrewCard: View {
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
 
+                if let date = item.installedDate {
+                    Text(date.formatted(date: .abbreviated, time: .omitted))
+                        .font(.system(size: 10))
+                        .foregroundStyle(.tertiary)
+                }
+
                 TagView(
                     text: item.isCask ? L10n.t(L10n.cask, lang) : L10n.t(L10n.formula, lang),
                     color: item.isCask ? .purple : .secondary
                 )
             }
         }
-        .cardStyle(isAnalyzed: isAnalyzed)
+        .cardStyle(isAnalyzed: isAnalyzed, isMonitoring: isMonitoring)
     }
 }

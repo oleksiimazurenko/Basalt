@@ -100,6 +100,22 @@ enum L10n {
     static let impact = "impact"
     static let advice = "advice"
 
+    // Actions
+    static let disable = "disable"
+    static let enable = "enable"
+    static let disableConfirm = "disableConfirm"
+    static let enableConfirm = "enableConfirm"
+    static let removeCron = "removeCron"
+    static let removeCronConfirm = "removeCronConfirm"
+    static let selectMode = "selectMode"
+    static let deselectAll = "deselectAll"
+    static let disableSelected = "disableSelected"
+    static let killSelected = "killSelected"
+    static let removeSelected = "removeSelected"
+    static let bulkConfirm = "bulkConfirm"
+    static let actionSuccess = "actionSuccess"
+    static let actionFailed = "actionFailed"
+
     // Settings
     static let settings = "settings"
     static let aiConnection = "aiConnection"
@@ -112,6 +128,58 @@ enum L10n {
     static let cacheSize = "cacheSize"
     static let cacheCleared = "cacheCleared"
     static let saved = "saved"
+
+    // Monitoring
+    static let monitoring = "monitoring"
+    static let startMonitoring = "startMonitoring"
+    static let stopMonitoring = "stopMonitoring"
+    static let monitoringLogs = "monitoringLogs"
+    static let monitorAll = "monitorAll"
+    static let monitorAllDesc = "monitorAllDesc"
+    static let snapshotInterval = "snapshotInterval"
+    static let maxEntries = "maxEntries"
+    static let logStorageSize = "logStorageSize"
+    static let clearAllLogs = "clearAllLogs"
+    static let activeMonitors = "activeMonitors"
+    static let analyzeLogs = "analyzeLogs"
+    static let logSummary = "logSummary"
+    static let securityAnalysis = "securityAnalysis"
+    static let monitoringUnavailable = "monitoringUnavailable"
+    static let fetchLogs = "fetchLogs"
+    static let fetchInfo = "fetchInfo"
+    static let noLogsYet = "noLogsYet"
+    static let entries = "entries"
+
+    // Errors
+    static let apiNotConnected = "apiNotConnected"
+    static let apiNotConnectedDesc = "apiNotConnectedDesc"
+    static let apiRetry = "apiRetry"
+
+    // AI Errors
+    static let errorRateLimited = "errorRateLimited"
+    static let errorUnauthorized = "errorUnauthorized"
+    static let errorApiGeneric = "errorApiGeneric"
+    static let errorUnexpectedResponse = "errorUnexpectedResponse"
+
+    // Provider Presets
+    static let quickSetup = "quickSetup"
+    static let getApiKey = "getApiKey"
+    static let noKeyNeeded = "noKeyNeeded"
+    static let pasteApiKey = "pasteApiKey"
+    static let setupStep1 = "setupStep1"
+    static let setupStep2 = "setupStep2"
+
+    // Dates
+    static let dateModified = "dateModified"
+    static let dateInstalled = "dateInstalled"
+    static let dateLastEdited = "dateLastEdited"
+    static let dateStarted = "dateStarted"
+
+    // Menu Bar
+    static let menuBarTitle = "menuBarTitle"
+    static let menuBarOpenApp = "menuBarOpenApp"
+    static let menuBarStopAll = "menuBarStopAll"
+    static let menuBarQuit = "menuBarQuit"
 
     // MARK: - Translation function
 
@@ -223,6 +291,21 @@ enum L10n {
         safetyAssessment: "Safety",
         impact: "Impact",
         advice: "Advice",
+        // Actions
+        disable: "Disable",
+        enable: "Enable",
+        disableConfirm: "Disable agent %@? It will stop running until re-enabled.",
+        enableConfirm: "Enable agent %@? It will be loaded and started.",
+        removeCron: "Remove",
+        removeCronConfirm: "Remove this cron job? This cannot be undone.\n%@",
+        selectMode: "Select",
+        deselectAll: "Deselect All",
+        disableSelected: "Disable %@",
+        killSelected: "Kill %@",
+        removeSelected: "Remove %@",
+        bulkConfirm: "Are you sure you want to perform this action on %@ items?",
+        actionSuccess: "Action completed",
+        actionFailed: "Action failed",
         // Settings
         settings: "Settings",
         aiConnection: "AI Connection",
@@ -235,6 +318,50 @@ enum L10n {
         cacheSize: "Cache Size",
         cacheCleared: "Cache cleared",
         saved: "Saved",
+        // Monitoring
+        monitoring: "Monitoring",
+        startMonitoring: "Monitor",
+        stopMonitoring: "Stop",
+        monitoringLogs: "Monitoring Logs",
+        monitorAll: "Monitor All",
+        monitorAllDesc: "Start monitoring all running processes and listening ports",
+        snapshotInterval: "Snapshot Interval",
+        maxEntries: "Max Entries",
+        logStorageSize: "Log Storage",
+        clearAllLogs: "Clear All Logs",
+        activeMonitors: "Active Monitors",
+        analyzeLogs: "Analyze Logs",
+        logSummary: "Activity Summary",
+        securityAnalysis: "Security Analysis",
+        monitoringUnavailable: "Unavailable",
+        fetchLogs: "Fetch Logs",
+        fetchInfo: "Fetch Information",
+        noLogsYet: "No logs yet",
+        entries: "entries",
+        // Menu Bar
+        menuBarTitle: "Basalt Monitor",
+        menuBarOpenApp: "Open Basalt",
+        menuBarStopAll: "Stop All Monitoring",
+        menuBarQuit: "Quit Basalt",
+        // Errors
+        apiNotConnected: "API Not Connected",
+        apiNotConnectedDesc: "Check endpoint URL and API key in Settings",
+        apiRetry: "Retry",
+        errorRateLimited: "Rate limit exceeded. Try again later.",
+        errorUnauthorized: "Invalid API key. Check your key in Settings.",
+        errorApiGeneric: "API error",
+        errorUnexpectedResponse: "Unexpected response from server",
+        quickSetup: "Quick Setup",
+        getApiKey: "Get API Key",
+        noKeyNeeded: "No key needed",
+        pasteApiKey: "Paste your API key",
+        setupStep1: "Click «Create API key» on the page",
+        setupStep2: "Copy the key and paste it in the API Key field",
+        // Dates
+        dateModified: "Modified",
+        dateInstalled: "Installed",
+        dateLastEdited: "Last Edited",
+        dateStarted: "Started",
     ]
 
     private static let uk: [String: String] = [
@@ -317,6 +444,20 @@ enum L10n {
         safetyAssessment: "Безпека",
         impact: "Вплив",
         advice: "Порада",
+        disable: "Вимкнути",
+        enable: "Увімкнути",
+        disableConfirm: "Вимкнути агент %@? Він не працюватиме до повторного увімкнення.",
+        enableConfirm: "Увімкнути агент %@? Він буде завантажений та запущений.",
+        removeCron: "Видалити",
+        removeCronConfirm: "Видалити цю cron задачу? Це неможливо скасувати.\n%@",
+        selectMode: "Обрати",
+        deselectAll: "Зняти все",
+        disableSelected: "Вимкнути %@",
+        killSelected: "Завершити %@",
+        removeSelected: "Видалити %@",
+        bulkConfirm: "Ви впевнені, що хочете виконати цю дію для %@ елементів?",
+        actionSuccess: "Дію виконано",
+        actionFailed: "Дію не вдалося виконати",
         settings: "Налаштування",
         aiConnection: "Підключення AI",
         endpoint: "Endpoint",
@@ -328,6 +469,49 @@ enum L10n {
         cacheSize: "Розмір кешу",
         cacheCleared: "Кеш очищено",
         saved: "Збережено",
+        // Monitoring
+        monitoring: "Моніторинг",
+        startMonitoring: "Моніторити",
+        stopMonitoring: "Зупинити",
+        monitoringLogs: "Логи моніторингу",
+        monitorAll: "Моніторити все",
+        monitorAllDesc: "Почати моніторинг усіх запущених процесів та портів",
+        snapshotInterval: "Інтервал знімків",
+        maxEntries: "Макс. записів",
+        logStorageSize: "Розмір логів",
+        clearAllLogs: "Очистити всі логи",
+        activeMonitors: "Активні монітори",
+        analyzeLogs: "Аналіз логів",
+        logSummary: "Підсумок активності",
+        securityAnalysis: "Аналіз безпеки",
+        monitoringUnavailable: "Недоступно",
+        fetchLogs: "Отримати логи",
+        fetchInfo: "Отримати інформацію",
+        noLogsYet: "Логів поки немає",
+        entries: "записів",
+        // Menu Bar
+        menuBarTitle: "Basalt Монітор",
+        menuBarOpenApp: "Відкрити Basalt",
+        menuBarStopAll: "Зупинити весь моніторинг",
+        menuBarQuit: "Завершити Basalt",
+        // Errors
+        apiNotConnected: "API не підключено",
+        apiNotConnectedDesc: "Перевірте URL та API ключ у Налаштуваннях",
+        apiRetry: "Повторити",
+        errorRateLimited: "Перевищено ліміт запитів. Спробуйте пізніше.",
+        errorUnauthorized: "Невірний API ключ. Перевірте ключ у Налаштуваннях.",
+        errorApiGeneric: "Помилка API",
+        errorUnexpectedResponse: "Неочікувана відповідь від сервера",
+        quickSetup: "Швидке налаштування",
+        getApiKey: "Отримати API ключ",
+        noKeyNeeded: "Ключ не потрібен",
+        pasteApiKey: "Вставте ваш API ключ",
+        setupStep1: "Натисніть «Create API key» на сторінці",
+        setupStep2: "Скопіюйте ключ та вставте в поле API Ключ",
+        dateModified: "Змінено",
+        dateInstalled: "Встановлено",
+        dateLastEdited: "Редаговано",
+        dateStarted: "Запущено",
     ]
 
     private static let de: [String: String] = [
@@ -410,6 +594,20 @@ enum L10n {
         safetyAssessment: "Sicherheit",
         impact: "Auswirkung",
         advice: "Empfehlung",
+        disable: "Deaktivieren",
+        enable: "Aktivieren",
+        disableConfirm: "Agent %@ deaktivieren? Er wird nicht mehr ausgeführt, bis er wieder aktiviert wird.",
+        enableConfirm: "Agent %@ aktivieren? Er wird geladen und gestartet.",
+        removeCron: "Entfernen",
+        removeCronConfirm: "Diesen Cron-Job entfernen? Dies kann nicht rückgängig gemacht werden.\n%@",
+        selectMode: "Auswählen",
+        deselectAll: "Alle abwählen",
+        disableSelected: "%@ deaktivieren",
+        killSelected: "%@ beenden",
+        removeSelected: "%@ entfernen",
+        bulkConfirm: "Möchten Sie diese Aktion wirklich für %@ Elemente ausführen?",
+        actionSuccess: "Aktion abgeschlossen",
+        actionFailed: "Aktion fehlgeschlagen",
         settings: "Einstellungen",
         aiConnection: "KI-Verbindung",
         endpoint: "Endpunkt",
@@ -421,6 +619,49 @@ enum L10n {
         cacheSize: "Cache-Größe",
         cacheCleared: "Cache geleert",
         saved: "Gespeichert",
+        // Monitoring
+        monitoring: "Überwachung",
+        startMonitoring: "Überwachen",
+        stopMonitoring: "Stopp",
+        monitoringLogs: "Überwachungsprotokolle",
+        monitorAll: "Alle überwachen",
+        monitorAllDesc: "Alle laufenden Prozesse und lauschenden Ports überwachen",
+        snapshotInterval: "Snapshot-Intervall",
+        maxEntries: "Max. Einträge",
+        logStorageSize: "Protokollspeicher",
+        clearAllLogs: "Alle Protokolle löschen",
+        activeMonitors: "Aktive Monitore",
+        analyzeLogs: "Protokolle analysieren",
+        logSummary: "Aktivitätszusammenfassung",
+        securityAnalysis: "Sicherheitsanalyse",
+        monitoringUnavailable: "Nicht verfügbar",
+        fetchLogs: "Protokolle abrufen",
+        fetchInfo: "Informationen abrufen",
+        noLogsYet: "Noch keine Protokolle",
+        entries: "Einträge",
+        // Menu Bar
+        menuBarTitle: "Basalt Monitor",
+        menuBarOpenApp: "Basalt öffnen",
+        menuBarStopAll: "Gesamte Überwachung stoppen",
+        menuBarQuit: "Basalt beenden",
+        // Errors
+        apiNotConnected: "API nicht verbunden",
+        apiNotConnectedDesc: "Überprüfen Sie die URL und den API-Schlüssel in den Einstellungen",
+        apiRetry: "Wiederholen",
+        errorRateLimited: "Anfragelimit überschritten. Versuchen Sie es später.",
+        errorUnauthorized: "Ungültiger API-Schlüssel. Prüfen Sie Ihre Einstellungen.",
+        errorApiGeneric: "API-Fehler",
+        errorUnexpectedResponse: "Unerwartete Antwort vom Server",
+        quickSetup: "Schnelleinrichtung",
+        getApiKey: "API-Schlüssel holen",
+        noKeyNeeded: "Kein Schlüssel nötig",
+        pasteApiKey: "API-Schlüssel einfügen",
+        setupStep1: "Klicken Sie auf «Create API key» auf der Seite",
+        setupStep2: "Kopieren Sie den Schlüssel und fügen Sie ihn im Feld API Key ein",
+        dateModified: "Geändert",
+        dateInstalled: "Installiert",
+        dateLastEdited: "Zuletzt bearbeitet",
+        dateStarted: "Gestartet",
     ]
 
     private static let ru: [String: String] = [
@@ -503,6 +744,20 @@ enum L10n {
         safetyAssessment: "Безопасность",
         impact: "Влияние",
         advice: "Совет",
+        disable: "Отключить",
+        enable: "Включить",
+        disableConfirm: "Отключить агент %@? Он не будет работать до повторного включения.",
+        enableConfirm: "Включить агент %@? Он будет загружен и запущен.",
+        removeCron: "Удалить",
+        removeCronConfirm: "Удалить эту cron задачу? Это действие нельзя отменить.\n%@",
+        selectMode: "Выбрать",
+        deselectAll: "Снять всё",
+        disableSelected: "Отключить %@",
+        killSelected: "Завершить %@",
+        removeSelected: "Удалить %@",
+        bulkConfirm: "Вы уверены, что хотите выполнить это действие для %@ элементов?",
+        actionSuccess: "Действие выполнено",
+        actionFailed: "Действие не выполнено",
         settings: "Настройки",
         aiConnection: "Подключение ИИ",
         endpoint: "Endpoint",
@@ -514,6 +769,49 @@ enum L10n {
         cacheSize: "Размер кеша",
         cacheCleared: "Кеш очищен",
         saved: "Сохранено",
+        // Monitoring
+        monitoring: "Мониторинг",
+        startMonitoring: "Мониторить",
+        stopMonitoring: "Стоп",
+        monitoringLogs: "Логи мониторинга",
+        monitorAll: "Мониторить всё",
+        monitorAllDesc: "Начать мониторинг всех запущенных процессов и портов",
+        snapshotInterval: "Интервал снимков",
+        maxEntries: "Макс. записей",
+        logStorageSize: "Размер логов",
+        clearAllLogs: "Очистить все логи",
+        activeMonitors: "Активные мониторы",
+        analyzeLogs: "Анализ логов",
+        logSummary: "Сводка активности",
+        securityAnalysis: "Анализ безопасности",
+        monitoringUnavailable: "Недоступно",
+        fetchLogs: "Получить логи",
+        fetchInfo: "Получить информацию",
+        noLogsYet: "Логов пока нет",
+        entries: "записей",
+        // Menu Bar
+        menuBarTitle: "Basalt Монитор",
+        menuBarOpenApp: "Открыть Basalt",
+        menuBarStopAll: "Остановить весь мониторинг",
+        menuBarQuit: "Завершить Basalt",
+        // Errors
+        apiNotConnected: "API не подключён",
+        apiNotConnectedDesc: "Проверьте URL и API-ключ в Настройках",
+        apiRetry: "Повторить",
+        errorRateLimited: "Превышен лимит запросов. Попробуйте позже.",
+        errorUnauthorized: "Неверный API-ключ. Проверьте ключ в Настройках.",
+        errorApiGeneric: "Ошибка API",
+        errorUnexpectedResponse: "Неожиданный ответ от сервера",
+        quickSetup: "Быстрая настройка",
+        getApiKey: "Получить API ключ",
+        noKeyNeeded: "Ключ не нужен",
+        pasteApiKey: "Вставьте ваш API ключ",
+        setupStep1: "Нажмите «Create API key» на странице",
+        setupStep2: "Скопируйте ключ и вставьте в поле API Ключ",
+        dateModified: "Изменено",
+        dateInstalled: "Установлено",
+        dateLastEdited: "Редактировано",
+        dateStarted: "Запущено",
     ]
 
     private static let es: [String: String] = [
@@ -596,6 +894,20 @@ enum L10n {
         safetyAssessment: "Seguridad",
         impact: "Impacto",
         advice: "Consejo",
+        disable: "Desactivar",
+        enable: "Activar",
+        disableConfirm: "¿Desactivar agente %@? Dejará de funcionar hasta que se reactive.",
+        enableConfirm: "¿Activar agente %@? Se cargará y ejecutará.",
+        removeCron: "Eliminar",
+        removeCronConfirm: "¿Eliminar esta tarea cron? No se puede deshacer.\n%@",
+        selectMode: "Seleccionar",
+        deselectAll: "Deseleccionar todo",
+        disableSelected: "Desactivar %@",
+        killSelected: "Terminar %@",
+        removeSelected: "Eliminar %@",
+        bulkConfirm: "¿Está seguro de que desea realizar esta acción en %@ elementos?",
+        actionSuccess: "Acción completada",
+        actionFailed: "Acción fallida",
         settings: "Ajustes",
         aiConnection: "Conexión IA",
         endpoint: "Endpoint",
@@ -607,6 +919,49 @@ enum L10n {
         cacheSize: "Tamaño de caché",
         cacheCleared: "Caché borrada",
         saved: "Guardado",
+        // Monitoring
+        monitoring: "Monitoreo",
+        startMonitoring: "Monitorear",
+        stopMonitoring: "Detener",
+        monitoringLogs: "Registros de monitoreo",
+        monitorAll: "Monitorear todo",
+        monitorAllDesc: "Monitorear todos los procesos en ejecución y puertos abiertos",
+        snapshotInterval: "Intervalo de captura",
+        maxEntries: "Máx. entradas",
+        logStorageSize: "Almacenamiento de registros",
+        clearAllLogs: "Borrar todos los registros",
+        activeMonitors: "Monitores activos",
+        analyzeLogs: "Analizar registros",
+        logSummary: "Resumen de actividad",
+        securityAnalysis: "Análisis de seguridad",
+        monitoringUnavailable: "No disponible",
+        fetchLogs: "Obtener registros",
+        fetchInfo: "Obtener información",
+        noLogsYet: "Sin registros aún",
+        entries: "entradas",
+        // Menu Bar
+        menuBarTitle: "Basalt Monitor",
+        menuBarOpenApp: "Abrir Basalt",
+        menuBarStopAll: "Detener todo el monitoreo",
+        menuBarQuit: "Salir de Basalt",
+        // Errors
+        apiNotConnected: "API no conectada",
+        apiNotConnectedDesc: "Verifique la URL y la clave API en Configuración",
+        apiRetry: "Reintentar",
+        errorRateLimited: "Límite de solicitudes excedido. Inténtelo más tarde.",
+        errorUnauthorized: "Clave API inválida. Verifique su clave en Configuración.",
+        errorApiGeneric: "Error de API",
+        errorUnexpectedResponse: "Respuesta inesperada del servidor",
+        quickSetup: "Configuración rápida",
+        getApiKey: "Obtener clave API",
+        noKeyNeeded: "No necesita clave",
+        pasteApiKey: "Pegue su clave API",
+        setupStep1: "Haga clic en «Create API key» en la página",
+        setupStep2: "Copie la clave y péguela en el campo API Key",
+        dateModified: "Modificado",
+        dateInstalled: "Instalado",
+        dateLastEdited: "Última edición",
+        dateStarted: "Iniciado",
     ]
 
     private static let fr: [String: String] = [
@@ -689,6 +1044,20 @@ enum L10n {
         safetyAssessment: "Sécurité",
         impact: "Impact",
         advice: "Conseil",
+        disable: "Désactiver",
+        enable: "Activer",
+        disableConfirm: "Désactiver l'agent %@ ? Il cessera de fonctionner jusqu'à sa réactivation.",
+        enableConfirm: "Activer l'agent %@ ? Il sera chargé et démarré.",
+        removeCron: "Supprimer",
+        removeCronConfirm: "Supprimer cette tâche cron ? Cette action est irréversible.\n%@",
+        selectMode: "Sélectionner",
+        deselectAll: "Tout désélectionner",
+        disableSelected: "Désactiver %@",
+        killSelected: "Tuer %@",
+        removeSelected: "Supprimer %@",
+        bulkConfirm: "Voulez-vous vraiment effectuer cette action sur %@ éléments ?",
+        actionSuccess: "Action terminée",
+        actionFailed: "Échec de l'action",
         settings: "Paramètres",
         aiConnection: "Connexion IA",
         endpoint: "Endpoint",
@@ -700,6 +1069,49 @@ enum L10n {
         cacheSize: "Taille du cache",
         cacheCleared: "Cache vidé",
         saved: "Enregistré",
+        // Monitoring
+        monitoring: "Surveillance",
+        startMonitoring: "Surveiller",
+        stopMonitoring: "Arrêter",
+        monitoringLogs: "Journaux de surveillance",
+        monitorAll: "Tout surveiller",
+        monitorAllDesc: "Surveiller tous les processus en cours et les ports à l'écoute",
+        snapshotInterval: "Intervalle de capture",
+        maxEntries: "Entrées max.",
+        logStorageSize: "Stockage des journaux",
+        clearAllLogs: "Effacer tous les journaux",
+        activeMonitors: "Moniteurs actifs",
+        analyzeLogs: "Analyser les journaux",
+        logSummary: "Résumé d'activité",
+        securityAnalysis: "Analyse de sécurité",
+        monitoringUnavailable: "Indisponible",
+        fetchLogs: "Récupérer les journaux",
+        fetchInfo: "Récupérer les informations",
+        noLogsYet: "Pas encore de journaux",
+        entries: "entrées",
+        // Menu Bar
+        menuBarTitle: "Basalt Moniteur",
+        menuBarOpenApp: "Ouvrir Basalt",
+        menuBarStopAll: "Arrêter toute la surveillance",
+        menuBarQuit: "Quitter Basalt",
+        // Errors
+        apiNotConnected: "API non connectée",
+        apiNotConnectedDesc: "Vérifiez l'URL et la clé API dans les Réglages",
+        apiRetry: "Réessayer",
+        errorRateLimited: "Limite de requêtes dépassée. Réessayez plus tard.",
+        errorUnauthorized: "Clé API invalide. Vérifiez votre clé dans les Réglages.",
+        errorApiGeneric: "Erreur API",
+        errorUnexpectedResponse: "Réponse inattendue du serveur",
+        quickSetup: "Configuration rapide",
+        getApiKey: "Obtenir la clé API",
+        noKeyNeeded: "Pas de clé nécessaire",
+        pasteApiKey: "Collez votre clé API",
+        setupStep1: "Cliquez sur «Create API key» sur la page",
+        setupStep2: "Copiez la clé et collez-la dans le champ API Key",
+        dateModified: "Modifié",
+        dateInstalled: "Installé",
+        dateLastEdited: "Dernière modification",
+        dateStarted: "Démarré",
     ]
 
     private static let sv: [String: String] = [
@@ -782,6 +1194,20 @@ enum L10n {
         safetyAssessment: "Säkerhet",
         impact: "Påverkan",
         advice: "Råd",
+        disable: "Inaktivera",
+        enable: "Aktivera",
+        disableConfirm: "Inaktivera agent %@? Den slutar köra tills den aktiveras igen.",
+        enableConfirm: "Aktivera agent %@? Den laddas och startas.",
+        removeCron: "Ta bort",
+        removeCronConfirm: "Ta bort detta cron-jobb? Detta kan inte ångras.\n%@",
+        selectMode: "Välj",
+        deselectAll: "Avmarkera alla",
+        disableSelected: "Inaktivera %@",
+        killSelected: "Avsluta %@",
+        removeSelected: "Ta bort %@",
+        bulkConfirm: "Är du säker på att du vill utföra denna åtgärd på %@ objekt?",
+        actionSuccess: "Åtgärd slutförd",
+        actionFailed: "Åtgärden misslyckades",
         settings: "Inställningar",
         aiConnection: "AI-anslutning",
         endpoint: "Endpoint",
@@ -793,6 +1219,49 @@ enum L10n {
         cacheSize: "Cachestorlek",
         cacheCleared: "Cache rensad",
         saved: "Sparat",
+        // Monitoring
+        monitoring: "Övervakning",
+        startMonitoring: "Övervaka",
+        stopMonitoring: "Stoppa",
+        monitoringLogs: "Övervakningsloggar",
+        monitorAll: "Övervaka alla",
+        monitorAllDesc: "Övervaka alla körande processer och lyssnande portar",
+        snapshotInterval: "Snapshot-intervall",
+        maxEntries: "Max poster",
+        logStorageSize: "Logglagring",
+        clearAllLogs: "Rensa alla loggar",
+        activeMonitors: "Aktiva monitorer",
+        analyzeLogs: "Analysera loggar",
+        logSummary: "Aktivitetssammanfattning",
+        securityAnalysis: "Säkerhetsanalys",
+        monitoringUnavailable: "Ej tillgänglig",
+        fetchLogs: "Hämta loggar",
+        fetchInfo: "Hämta information",
+        noLogsYet: "Inga loggar ännu",
+        entries: "poster",
+        // Menu Bar
+        menuBarTitle: "Basalt Monitor",
+        menuBarOpenApp: "Öppna Basalt",
+        menuBarStopAll: "Stoppa all övervakning",
+        menuBarQuit: "Avsluta Basalt",
+        // Errors
+        apiNotConnected: "API inte ansluten",
+        apiNotConnectedDesc: "Kontrollera URL och API-nyckel i Inställningar",
+        apiRetry: "Försök igen",
+        errorRateLimited: "Förfrågningsgräns överskriden. Försök igen senare.",
+        errorUnauthorized: "Ogiltig API-nyckel. Kontrollera nyckeln i Inställningar.",
+        errorApiGeneric: "API-fel",
+        errorUnexpectedResponse: "Oväntat svar från servern",
+        quickSetup: "Snabbinställning",
+        getApiKey: "Hämta API-nyckel",
+        noKeyNeeded: "Ingen nyckel behövs",
+        pasteApiKey: "Klistra in din API-nyckel",
+        setupStep1: "Klicka på «Create API key» på sidan",
+        setupStep2: "Kopiera nyckeln och klistra in den i API Key-fältet",
+        dateModified: "Ändrad",
+        dateInstalled: "Installerad",
+        dateLastEdited: "Senast redigerad",
+        dateStarted: "Startad",
     ]
 
     private static let no_: [String: String] = [
@@ -875,6 +1344,20 @@ enum L10n {
         safetyAssessment: "Sikkerhet",
         impact: "Påvirkning",
         advice: "Råd",
+        disable: "Deaktiver",
+        enable: "Aktiver",
+        disableConfirm: "Deaktivere agent %@? Den slutter å kjøre til den aktiveres igjen.",
+        enableConfirm: "Aktivere agent %@? Den lastes og startes.",
+        removeCron: "Fjern",
+        removeCronConfirm: "Fjerne dette cron-jobbet? Dette kan ikke angres.\n%@",
+        selectMode: "Velg",
+        deselectAll: "Fjern alle valg",
+        disableSelected: "Deaktiver %@",
+        killSelected: "Avslutt %@",
+        removeSelected: "Fjern %@",
+        bulkConfirm: "Er du sikker på at du vil utføre denne handlingen på %@ objekter?",
+        actionSuccess: "Handling fullført",
+        actionFailed: "Handlingen mislyktes",
         settings: "Innstillinger",
         aiConnection: "AI-tilkobling",
         endpoint: "Endpoint",
@@ -886,6 +1369,49 @@ enum L10n {
         cacheSize: "Cachestørrelse",
         cacheCleared: "Cache tømt",
         saved: "Lagret",
+        // Monitoring
+        monitoring: "Overvåking",
+        startMonitoring: "Overvåk",
+        stopMonitoring: "Stopp",
+        monitoringLogs: "Overvåkingslogger",
+        monitorAll: "Overvåk alle",
+        monitorAllDesc: "Overvåk alle kjørende prosesser og lyttende porter",
+        snapshotInterval: "Snapshot-intervall",
+        maxEntries: "Maks oppføringer",
+        logStorageSize: "Logglagring",
+        clearAllLogs: "Tøm alle logger",
+        activeMonitors: "Aktive monitorer",
+        analyzeLogs: "Analyser logger",
+        logSummary: "Aktivitetssammendrag",
+        securityAnalysis: "Sikkerhetsanalyse",
+        monitoringUnavailable: "Ikke tilgjengelig",
+        fetchLogs: "Hent logger",
+        fetchInfo: "Hent informasjon",
+        noLogsYet: "Ingen logger ennå",
+        entries: "oppføringer",
+        // Menu Bar
+        menuBarTitle: "Basalt Monitor",
+        menuBarOpenApp: "Åpne Basalt",
+        menuBarStopAll: "Stopp all overvåking",
+        menuBarQuit: "Avslutt Basalt",
+        // Errors
+        apiNotConnected: "API ikke tilkoblet",
+        apiNotConnectedDesc: "Sjekk URL og API-nøkkel i Innstillinger",
+        apiRetry: "Prøv igjen",
+        errorRateLimited: "Forespørselsgrense overskredet. Prøv igjen senere.",
+        errorUnauthorized: "Ugyldig API-nøkkel. Sjekk nøkkelen i Innstillinger.",
+        errorApiGeneric: "API-feil",
+        errorUnexpectedResponse: "Uventet svar fra serveren",
+        quickSetup: "Hurtigoppsett",
+        getApiKey: "Hent API-nøkkel",
+        noKeyNeeded: "Ingen nøkkel nødvendig",
+        pasteApiKey: "Lim inn din API-nøkkel",
+        setupStep1: "Klikk på «Create API key» på siden",
+        setupStep2: "Kopier nøkkelen og lim den inn i API Key-feltet",
+        dateModified: "Endret",
+        dateInstalled: "Installert",
+        dateLastEdited: "Sist redigert",
+        dateStarted: "Startet",
     ]
 
     private static let da: [String: String] = [
@@ -968,6 +1494,20 @@ enum L10n {
         safetyAssessment: "Sikkerhed",
         impact: "Påvirkning",
         advice: "Råd",
+        disable: "Deaktiver",
+        enable: "Aktiver",
+        disableConfirm: "Deaktivere agent %@? Den stopper med at køre, indtil den aktiveres igen.",
+        enableConfirm: "Aktivere agent %@? Den indlæses og startes.",
+        removeCron: "Fjern",
+        removeCronConfirm: "Fjerne dette cron-job? Dette kan ikke fortrydes.\n%@",
+        selectMode: "Vælg",
+        deselectAll: "Fravælg alle",
+        disableSelected: "Deaktiver %@",
+        killSelected: "Afslut %@",
+        removeSelected: "Fjern %@",
+        bulkConfirm: "Er du sikker på, at du vil udføre denne handling på %@ objekter?",
+        actionSuccess: "Handling fuldført",
+        actionFailed: "Handlingen mislykkedes",
         settings: "Indstillinger",
         aiConnection: "AI-forbindelse",
         endpoint: "Endpoint",
@@ -979,6 +1519,49 @@ enum L10n {
         cacheSize: "Cachestørrelse",
         cacheCleared: "Cache ryddet",
         saved: "Gemt",
+        // Monitoring
+        monitoring: "Overvågning",
+        startMonitoring: "Overvåg",
+        stopMonitoring: "Stop",
+        monitoringLogs: "Overvågningslogger",
+        monitorAll: "Overvåg alle",
+        monitorAllDesc: "Overvåg alle kørende processer og lyttende porte",
+        snapshotInterval: "Snapshot-interval",
+        maxEntries: "Maks poster",
+        logStorageSize: "Loglagring",
+        clearAllLogs: "Ryd alle logfiler",
+        activeMonitors: "Aktive monitorer",
+        analyzeLogs: "Analyser logfiler",
+        logSummary: "Aktivitetsoversigt",
+        securityAnalysis: "Sikkerhedsanalyse",
+        monitoringUnavailable: "Ikke tilgængelig",
+        fetchLogs: "Hent logfiler",
+        fetchInfo: "Hent information",
+        noLogsYet: "Ingen logfiler endnu",
+        entries: "poster",
+        // Menu Bar
+        menuBarTitle: "Basalt Monitor",
+        menuBarOpenApp: "Åbn Basalt",
+        menuBarStopAll: "Stop al overvågning",
+        menuBarQuit: "Afslut Basalt",
+        // Errors
+        apiNotConnected: "API ikke forbundet",
+        apiNotConnectedDesc: "Tjek URL og API-nøgle i Indstillinger",
+        apiRetry: "Prøv igen",
+        errorRateLimited: "Forespørgselsgrænse overskredet. Prøv igen senere.",
+        errorUnauthorized: "Ugyldig API-nøgle. Tjek nøglen i Indstillinger.",
+        errorApiGeneric: "API-fejl",
+        errorUnexpectedResponse: "Uventet svar fra serveren",
+        quickSetup: "Hurtig opsætning",
+        getApiKey: "Hent API-nøgle",
+        noKeyNeeded: "Ingen nøgle nødvendig",
+        pasteApiKey: "Indsæt din API-nøgle",
+        setupStep1: "Klik på «Create API key» på siden",
+        setupStep2: "Kopiér nøglen og indsæt den i API Key-feltet",
+        dateModified: "Ændret",
+        dateInstalled: "Installeret",
+        dateLastEdited: "Sidst redigeret",
+        dateStarted: "Startet",
     ]
 
     private static let zh: [String: String] = [
@@ -1061,6 +1644,20 @@ enum L10n {
         safetyAssessment: "安全性",
         impact: "影响",
         advice: "建议",
+        disable: "禁用",
+        enable: "启用",
+        disableConfirm: "禁用代理 %@？它将停止运行，直到重新启用。",
+        enableConfirm: "启用代理 %@？它将被加载并启动。",
+        removeCron: "删除",
+        removeCronConfirm: "删除此定时任务？此操作无法撤销。\n%@",
+        selectMode: "选择",
+        deselectAll: "取消全选",
+        disableSelected: "禁用 %@",
+        killSelected: "终止 %@",
+        removeSelected: "删除 %@",
+        bulkConfirm: "确定要对 %@ 个项目执行此操作吗？",
+        actionSuccess: "操作完成",
+        actionFailed: "操作失败",
         settings: "设置",
         aiConnection: "AI 连接",
         endpoint: "端点",
@@ -1072,5 +1669,48 @@ enum L10n {
         cacheSize: "缓存大小",
         cacheCleared: "缓存已清除",
         saved: "已保存",
+        // Monitoring
+        monitoring: "监控",
+        startMonitoring: "监控",
+        stopMonitoring: "停止",
+        monitoringLogs: "监控日志",
+        monitorAll: "监控全部",
+        monitorAllDesc: "监控所有运行中的进程和监听端口",
+        snapshotInterval: "快照间隔",
+        maxEntries: "最大条目数",
+        logStorageSize: "日志存储",
+        clearAllLogs: "清除所有日志",
+        activeMonitors: "活跃监控",
+        analyzeLogs: "分析日志",
+        logSummary: "活动摘要",
+        securityAnalysis: "安全分析",
+        monitoringUnavailable: "不可用",
+        fetchLogs: "获取日志",
+        fetchInfo: "获取信息",
+        noLogsYet: "暂无日志",
+        entries: "条目",
+        // Menu Bar
+        menuBarTitle: "Basalt 监控",
+        menuBarOpenApp: "打开 Basalt",
+        menuBarStopAll: "停止所有监控",
+        menuBarQuit: "退出 Basalt",
+        // Errors
+        apiNotConnected: "API 未连接",
+        apiNotConnectedDesc: "请在设置中检查 URL 和 API 密钥",
+        apiRetry: "重试",
+        errorRateLimited: "请求次数超限，请稍后重试。",
+        errorUnauthorized: "API 密钥无效，请在设置中检查密钥。",
+        errorApiGeneric: "API 错误",
+        errorUnexpectedResponse: "服务器返回了意外的响应",
+        quickSetup: "快速设置",
+        getApiKey: "获取 API 密钥",
+        noKeyNeeded: "无需密钥",
+        pasteApiKey: "粘贴您的 API 密钥",
+        setupStep1: "点击页面上的 «Create API key»",
+        setupStep2: "复制密钥并粘贴到 API Key 字段中",
+        dateModified: "修改时间",
+        dateInstalled: "安装时间",
+        dateLastEdited: "最后编辑",
+        dateStarted: "启动时间",
     ]
 }

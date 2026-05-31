@@ -95,7 +95,7 @@ struct SidebarView: View {
     }
 
     private func navItem(_ section: SidebarSection) -> some View {
-        let isSelected = selection == section
+        let isSelected = selection == section && !showHelp
         let borderColor: Color = isSelected ? .white.opacity(0.2) : .white.opacity(0.08)
         let bgColor: Color = isSelected ? .white.opacity(0.08) : .white.opacity(0.03)
 

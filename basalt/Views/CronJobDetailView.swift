@@ -1,8 +1,13 @@
 import SwiftUI
+import AppKit
 
 struct CronJobDetailView: View {
     let item: CronJob
     @Environment(AppState.self) private var appState
+    @Environment(MonitorService.self) private var monitorService
+    @Environment(\.dismiss) private var dismiss
+    @State private var showRemoveConfirm = false
+    @State private var removeHovered = false
 
     private var lang: AILanguage { appState.aiLanguage }
     private var entityKey: String { "cron:\(item.rawLine)" }
@@ -45,11 +50,30 @@ struct CronJobDetailView: View {
             VStack(spacing: 12) {
                 header.bentoBlock()
                 infoSection.bentoBlock()
+                if monitorService.sessions[entityKey] != nil {
+                    MonitorLogView(entityKey: entityKey).bentoBlock()
+                }
                 AIReportView(entityKey: entityKey, blocks: blocks).bentoBlock()
             }
             .padding(16)
         }
         .navigationTitle(item.command)
+        .alert(L10n.t(L10n.removeCron, lang), isPresented: $showRemoveConfirm) {
+            Button(L10n.t(L10n.removeCron, lang), role: .destructive) {
+                Task {
+                    let success = await CronService.remove(rawLine: item.rawLine)
+                    if success {
+                        await appState.loadAll()
+                        dismiss()
+                    }
+                }
+            }
+        } message: {
+            Text(
+                L10n.t(L10n.removeCronConfirm, lang)
+                    .replacingOccurrences(of: "%@", with: item.rawLine)
+            )
+        }
     }
 
     private var header: some View {
@@ -68,6 +92,35 @@ struct CronJobDetailView: View {
             }
 
             Spacer()
+
+            Button {
+                showRemoveConfirm = true
+            } label: {
+                HStack(spacing: 5) {
+                    Image(systemName: "trash.fill")
+                        .font(.system(size: 11))
+                    Text(L10n.t(L10n.removeCron, lang))
+                        .font(.system(size: 12, weight: .medium))
+                }
+                .foregroundStyle(removeHovered ? .white : .red)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(removeHovered ? Color.red.opacity(0.8) : Color.red.opacity(0.12))
+                .clipShape(RoundedRectangle(cornerRadius: 8))
+            }
+            .buttonStyle(.plain)
+            .onHover { hovering in
+                withAnimation(.easeInOut(duration: 0.15)) { removeHovered = hovering }
+                if hovering { NSCursor.pointingHand.push() } else { NSCursor.pop() }
+            }
+
+            MonitorButton(
+                entityKey: entityKey,
+                displayName: item.command,
+                capability: item.monitorCapability,
+                lang: lang,
+                cronCommand: item.command
+            )
         }
     }
 
@@ -79,6 +132,13 @@ struct CronJobDetailView: View {
             FlowLayout(spacing: 8) {
                 InfoBlock(title: L10n.t(L10n.schedule, lang), value: item.schedule, mono: true)
                 InfoBlock(title: L10n.t(L10n.command, lang), value: item.command, mono: true)
+
+                if let date = item.crontabModified {
+                    InfoBlock(
+                        title: L10n.t(L10n.dateLastEdited, lang),
+                        value: date.formatted(date: .abbreviated, time: .shortened)
+                    )
+                }
             }
         }
     }

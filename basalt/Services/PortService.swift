@@ -122,13 +122,43 @@ enum PortService {
             return []
         }
 
-        return output
-            .components(separatedBy: "\n")
-            .filter { !$0.isEmpty }
-            .compactMap(parseLine)
+        let lines = output.components(separatedBy: "\n").filter { !$0.isEmpty }
+
+        // Collect unique PIDs
+        var pidSet = Set<String>()
+        for line in lines {
+            let parts = line.split(separator: " ", omittingEmptySubsequences: true)
+            if parts.count >= 9 { pidSet.insert(String(parts[1])) }
+        }
+
+        // Resolve start dates per PID concurrently
+        var datesByPid: [String: Date] = [:]
+        await withTaskGroup(of: (String, Date?).self) { group in
+            for pid in pidSet {
+                group.addTask { (pid, await processStartDate(pid: pid)) }
+            }
+            for await (pid, date) in group {
+                if let date { datesByPid[pid] = date }
+            }
+        }
+
+        return lines.compactMap { parseLine($0, datesByPid: datesByPid) }
     }
 
-    private static func parseLine(_ line: String) -> ListeningPort? {
+    private static func processStartDate(pid: String) async -> Date? {
+        guard let output = try? await ShellService.runShell("ps -p \(pid) -o lstart= 2>/dev/null") else { return nil }
+        let trimmed = output.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return nil }
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "EEE MMM d HH:mm:ss yyyy"
+        // Also try with padded day
+        if let date = formatter.date(from: trimmed) { return date }
+        formatter.dateFormat = "EEE MMM  d HH:mm:ss yyyy"
+        return formatter.date(from: trimmed)
+    }
+
+    private static func parseLine(_ line: String, datesByPid: [String: Date]) -> ListeningPort? {
         let parts = line.split(separator: " ", omittingEmptySubsequences: true)
         guard parts.count >= 9 else { return nil }
 
@@ -152,7 +182,8 @@ enum PortService {
             pid: pid,
             port: port,
             address: address,
-            rawLine: line
+            rawLine: line,
+            processStartDate: datesByPid[pid]
         )
     }
 }

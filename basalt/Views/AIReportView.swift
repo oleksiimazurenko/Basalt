@@ -228,15 +228,57 @@ private struct BlockCardView: View {
         .frame(height: 16)
     }
 
+    private var isConnectionError: Bool {
+        guard let text = result, text.hasPrefix("Error:") else { return false }
+        let lower = text.lowercased()
+        return lower.contains("invalid endpoint")
+            || lower.contains("could not connect")
+            || lower.contains("network is unreachable")
+            || lower.contains("timed out")
+            || lower.contains("cannot find host")
+            || lower.contains("api 0:")
+            || lower.contains("urlsession")
+    }
+
+    private func localizedError(_ text: String, lang: AILanguage) -> String {
+        let lower = text.lowercased()
+        if lower.contains("rate limit") {
+            return L10n.t(L10n.errorRateLimited, lang)
+        }
+        if lower.contains("unauthorized") || lower.contains("api 401") {
+            return L10n.t(L10n.errorUnauthorized, lang)
+        }
+        if lower.contains("unexpected response") {
+            return L10n.t(L10n.errorUnexpectedResponse, lang)
+        }
+        // Generic API error — extract status code if present
+        if lower.hasPrefix("error: api ") {
+            let code = text.dropFirst("Error: API ".count).prefix(while: { $0.isNumber })
+            if !code.isEmpty {
+                return "\(L10n.t(L10n.errorApiGeneric, lang)) \(code)"
+            }
+        }
+        return text
+    }
+
     private func errorView(_ text: String) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
+        let lang = activeLang
+        let showConnectionMessage = isConnectionError
+        let displayText = showConnectionMessage ? L10n.t(L10n.apiNotConnected, lang) : localizedError(text, lang: lang)
+
+        return VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 4) {
-                Image(systemName: "exclamationmark.triangle")
+                Image(systemName: showConnectionMessage ? "wifi.slash" : "exclamationmark.triangle")
                     .font(.caption2)
-                    .foregroundStyle(.yellow)
-                Text(text)
+                    .foregroundStyle(showConnectionMessage ? .orange : .yellow)
+                Text(displayText)
                     .font(.caption)
                     .foregroundStyle(.secondary)
+            }
+            if showConnectionMessage {
+                Text(L10n.t(L10n.apiNotConnectedDesc, lang))
+                    .font(.system(size: 11))
+                    .foregroundStyle(.tertiary)
             }
             Button {
                 appState.retryBlock(
@@ -245,7 +287,7 @@ private struct BlockCardView: View {
                     prompt: block.prompt
                 )
             } label: {
-                Label("Retry", systemImage: "arrow.clockwise")
+                Label(L10n.t(L10n.apiRetry, lang), systemImage: "arrow.clockwise")
                     .font(.caption)
             }
             .buttonStyle(.bordered)

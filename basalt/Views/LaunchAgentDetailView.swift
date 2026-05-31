@@ -1,8 +1,13 @@
 import SwiftUI
+import AppKit
 
 struct LaunchAgentDetailView: View {
     let item: LaunchItem
     @Environment(AppState.self) private var appState
+    @Environment(MonitorService.self) private var monitorService
+    @Environment(\.dismiss) private var dismiss
+    @State private var showActionConfirm = false
+    @State private var actionHovered = false
 
     private var lang: AILanguage { appState.aiLanguage }
     private var entityKey: String { "launch:\(item.label)" }
@@ -50,11 +55,40 @@ struct LaunchAgentDetailView: View {
             VStack(spacing: 12) {
                 header.bentoBlock()
                 infoSection.bentoBlock()
+                if monitorService.sessions[entityKey] != nil {
+                    MonitorLogView(entityKey: entityKey).bentoBlock()
+                }
                 AIReportView(entityKey: entityKey, blocks: blocks).bentoBlock()
             }
             .padding(16)
         }
         .navigationTitle(item.shortName)
+        .alert(
+            item.isRunning ? L10n.t(L10n.disable, lang) : L10n.t(L10n.enable, lang),
+            isPresented: $showActionConfirm
+        ) {
+            Button(item.isRunning ? L10n.t(L10n.disable, lang) : L10n.t(L10n.enable, lang), role: .destructive) {
+                Task {
+                    let success: Bool
+                    if item.isRunning {
+                        success = await LaunchAgentService.disable(path: item.path)
+                    } else {
+                        success = await LaunchAgentService.enable(path: item.path)
+                    }
+                    if success {
+                        await appState.loadAll()
+                        dismiss()
+                    }
+                }
+            }
+        } message: {
+            Text(
+                (item.isRunning
+                    ? L10n.t(L10n.disableConfirm, lang)
+                    : L10n.t(L10n.enableConfirm, lang)
+                ).replacingOccurrences(of: "%@", with: item.label)
+            )
+        }
     }
 
     private var header: some View {
@@ -72,6 +106,38 @@ struct LaunchAgentDetailView: View {
             }
 
             Spacer()
+
+            Button {
+                showActionConfirm = true
+            } label: {
+                HStack(spacing: 5) {
+                    Image(systemName: item.isRunning ? "pause.circle.fill" : "play.circle.fill")
+                        .font(.system(size: 11))
+                    Text(item.isRunning ? L10n.t(L10n.disable, lang) : L10n.t(L10n.enable, lang))
+                        .font(.system(size: 12, weight: .medium))
+                }
+                .foregroundStyle(actionHovered ? .white : (item.isRunning ? .orange : .green))
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(actionHovered
+                    ? (item.isRunning ? Color.orange.opacity(0.8) : Color.green.opacity(0.8))
+                    : (item.isRunning ? Color.orange.opacity(0.12) : Color.green.opacity(0.12)))
+                .clipShape(RoundedRectangle(cornerRadius: 8))
+            }
+            .buttonStyle(.plain)
+            .onHover { hovering in
+                withAnimation(.easeInOut(duration: 0.15)) { actionHovered = hovering }
+                if hovering { NSCursor.pointingHand.push() } else { NSCursor.pop() }
+            }
+
+            MonitorButton(
+                entityKey: entityKey,
+                displayName: item.shortName,
+                capability: item.monitorCapability,
+                lang: lang,
+                resolvePID: { await monitorService.resolvePID(for: item) },
+                processName: item.summary
+            )
 
             HStack(spacing: 6) {
                 categoryBadge
@@ -126,6 +192,13 @@ struct LaunchAgentDetailView: View {
                     activeText: L10n.t(L10n.running, lang),
                     inactiveText: L10n.t(L10n.notRunning, lang)
                 )
+
+                if let date = item.fileDate {
+                    InfoBlock(
+                        title: L10n.t(L10n.dateModified, lang),
+                        value: date.formatted(date: .abbreviated, time: .shortened)
+                    )
+                }
             }
         }
     }

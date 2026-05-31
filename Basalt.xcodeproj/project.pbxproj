@@ -33,6 +33,10 @@
 		B10000000000000000000024 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000024 /* SidebarView.swift */; };
 		B10000000000000000000025 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000025 /* Assets.xcassets */; };
 		B10000000000000000000026 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000028 /* SettingsView.swift */; };
+		B10000000000000000000031 /* MonitorService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000031 /* MonitorService.swift */; };
+		B10000000000000000000032 /* MonitorButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000032 /* MonitorButton.swift */; };
+		B10000000000000000000033 /* MonitorLogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000033 /* MonitorLogView.swift */; };
+		B10000000000000000000034 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000034 /* MenuBarView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -64,6 +68,10 @@
 		B20000000000000000000026 /* Basalt.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Basalt.entitlements; sourceTree = "<group>"; };
 		B20000000000000000000027 /* Basalt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Basalt.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B20000000000000000000028 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		B20000000000000000000031 /* MonitorService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonitorService.swift; sourceTree = "<group>"; };
+		B20000000000000000000032 /* MonitorButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonitorButton.swift; sourceTree = "<group>"; };
+		B20000000000000000000033 /* MonitorLogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonitorLogView.swift; sourceTree = "<group>"; };
+		B20000000000000000000034 /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -107,6 +115,7 @@
 				B20000000000000000000006 /* CronService.swift */,
 				B20000000000000000000007 /* LaunchAgentService.swift */,
 				B20000000000000000000008 /* LoginItemService.swift */,
+				B20000000000000000000031 /* MonitorService.swift */,
 				B20000000000000000000009 /* PortService.swift */,
 				B20000000000000000000010 /* ShellService.swift */,
 			);
@@ -127,6 +136,9 @@
 				B20000000000000000000019 /* LaunchAgentsView.swift */,
 				B20000000000000000000020 /* LoginItemDetailView.swift */,
 				B20000000000000000000021 /* LoginItemsView.swift */,
+				B20000000000000000000034 /* MenuBarView.swift */,
+				B20000000000000000000032 /* MonitorButton.swift */,
+				B20000000000000000000033 /* MonitorLogView.swift */,
 				B20000000000000000000022 /* PortDetailView.swift */,
 				B20000000000000000000023 /* PortsView.swift */,
 				B20000000000000000000028 /* SettingsView.swift */,
@@ -232,6 +244,10 @@
 				B10000000000000000000023 /* PortsView.swift in Sources */,
 				B10000000000000000000024 /* SidebarView.swift in Sources */,
 				B10000000000000000000026 /* SettingsView.swift in Sources */,
+				B10000000000000000000031 /* MonitorService.swift in Sources */,
+				B10000000000000000000032 /* MonitorButton.swift in Sources */,
+				B10000000000000000000033 /* MonitorLogView.swift in Sources */,
+				B10000000000000000000034 /* MenuBarView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -20,7 +20,9 @@ enum BrewService {
                 let parts = line.split(separator: " ", maxSplits: 1)
                 let name = String(parts[0])
                 let version = parts.count > 1 ? String(parts[1]) : ""
-                return BrewPackage(name: name, version: version, isCask: false)
+                let pkgPath = "/opt/homebrew/Cellar/\(name)/\(version)"
+                let installedDate = (try? FileManager.default.attributesOfItem(atPath: pkgPath))?[.creationDate] as? Date
+                return BrewPackage(name: name, version: version, isCask: false, installedDate: installedDate)
             }
     }
 
@@ -36,7 +38,9 @@ enum BrewService {
                 let parts = line.split(separator: " ", maxSplits: 1)
                 let name = String(parts[0])
                 let version = parts.count > 1 ? String(parts[1]) : ""
-                return BrewPackage(name: name, version: version, isCask: true)
+                let pkgPath = "/opt/homebrew/Caskroom/\(name)/\(version)"
+                let installedDate = (try? FileManager.default.attributesOfItem(atPath: pkgPath))?[.creationDate] as? Date
+                return BrewPackage(name: name, version: version, isCask: true, installedDate: installedDate)
             }
     }
 }

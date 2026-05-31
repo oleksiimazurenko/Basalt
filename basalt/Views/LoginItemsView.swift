@@ -2,6 +2,7 @@ import SwiftUI
 
 struct LoginItemsView: View {
     @Environment(AppState.self) private var appState
+    @Environment(MonitorService.self) private var monitorService
     @State private var searchText = ""
 
     private var lang: AILanguage { appState.aiLanguage }
@@ -68,7 +69,8 @@ struct LoginItemsView: View {
                                     LoginItemCard(
                                         item: item,
                                         lang: lang,
-                                        isAnalyzed: appState.isAnalyzed("login:\(item.name)")
+                                        isAnalyzed: appState.isAnalyzed("login:\(item.name)"),
+                                        isMonitoring: monitorService.isMonitoring("login:\(item.name)")
                                     )
                                 }
                                 .buttonStyle(.plain)
@@ -89,6 +91,7 @@ private struct LoginItemCard: View {
     let item: LoginItem
     let lang: AILanguage
     let isAnalyzed: Bool
+    var isMonitoring: Bool = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -104,6 +107,12 @@ private struct LoginItemCard: View {
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
 
+                if let date = item.installedDate {
+                    Text(date.formatted(date: .abbreviated, time: .omitted))
+                        .font(.system(size: 10))
+                        .foregroundStyle(.tertiary)
+                }
+
                 HStack(spacing: 4) {
                     TagView(text: "Login", color: .green)
                     if item.hidden {
@@ -112,6 +121,6 @@ private struct LoginItemCard: View {
                 }
             }
         }
-        .cardStyle(isAnalyzed: isAnalyzed)
+        .cardStyle(isAnalyzed: isAnalyzed, isMonitoring: isMonitoring)
     }
 }

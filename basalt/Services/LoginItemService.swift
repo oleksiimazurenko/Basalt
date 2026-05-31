@@ -32,10 +32,13 @@ enum LoginItemService {
         let parts = line.components(separatedBy: "\t")
         guard parts.count >= 3 else { return nil }
 
+        let installedDate = (try? FileManager.default.attributesOfItem(atPath: parts[1]))?[.creationDate] as? Date
+
         return LoginItem(
             name: parts[0],
             path: parts[1],
-            hidden: parts[2].lowercased() == "true"
+            hidden: parts[2].lowercased() == "true",
+            installedDate: installedDate
         )
     }
 }

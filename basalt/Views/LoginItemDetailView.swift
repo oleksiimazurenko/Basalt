@@ -3,6 +3,7 @@ import SwiftUI
 struct LoginItemDetailView: View {
     let item: LoginItem
     @Environment(AppState.self) private var appState
+    @Environment(MonitorService.self) private var monitorService
 
     private var lang: AILanguage { appState.aiLanguage }
     private var entityKey: String { "login:\(item.name)" }
@@ -45,6 +46,9 @@ struct LoginItemDetailView: View {
             VStack(spacing: 12) {
                 header.bentoBlock()
                 infoSection.bentoBlock()
+                if monitorService.sessions[entityKey] != nil {
+                    MonitorLogView(entityKey: entityKey).bentoBlock()
+                }
                 AIReportView(entityKey: entityKey, blocks: blocks).bentoBlock()
             }
             .padding(16)
@@ -67,6 +71,15 @@ struct LoginItemDetailView: View {
             }
 
             Spacer()
+
+            MonitorButton(
+                entityKey: entityKey,
+                displayName: item.name,
+                capability: item.monitorCapability,
+                lang: lang,
+                resolvePID: { await monitorService.resolvePID(for: item) },
+                processName: item.name
+            )
 
             HStack(spacing: 6) {
                 TagView(text: "Login", color: .green)
@@ -92,6 +105,13 @@ struct LoginItemDetailView: View {
                     noText: L10n.t(L10n.no, lang),
                     activeColor: .orange
                 )
+
+                if let date = item.installedDate {
+                    InfoBlock(
+                        title: L10n.t(L10n.dateInstalled, lang),
+                        value: date.formatted(date: .abbreviated, time: .shortened)
+                    )
+                }
             }
         }
     }

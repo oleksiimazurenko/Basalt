@@ -14,6 +14,20 @@ enum LaunchAgentService {
         ScanDir(path: "/System/Library/LaunchDaemons", category: .appleSystem),
     ]
 
+    static func disable(path: String) async -> Bool {
+        let escaped = path.replacingOccurrences(of: "'", with: "'\\''")
+        _ = try? await ShellService.runShell("launchctl unload '\(escaped)'")
+        let check = try? await ShellService.runShell("launchctl unload '\(escaped)' 2>&1; echo $?")
+        return check?.trimmingCharacters(in: .whitespacesAndNewlines).hasSuffix("0") ?? false
+    }
+
+    static func enable(path: String) async -> Bool {
+        let escaped = path.replacingOccurrences(of: "'", with: "'\\''")
+        _ = try? await ShellService.runShell("launchctl load '\(escaped)'")
+        let check = try? await ShellService.runShell("launchctl load '\(escaped)' 2>&1; echo $?")
+        return check?.trimmingCharacters(in: .whitespacesAndNewlines).hasSuffix("0") ?? false
+    }
+
     static func loadAll() async -> [LaunchItem] {
         let runningLabels = await loadRunningLabels()
         var items: [LaunchItem] = []
@@ -70,6 +84,7 @@ enum LaunchAgentService {
         let programPath = plist["Program"] as? String
         let programArguments = plist["ProgramArguments"] as? [String]
         let runAtLoad = plist["RunAtLoad"] as? Bool ?? false
+        let fileDate = (try? FileManager.default.attributesOfItem(atPath: path))?[.modificationDate] as? Date
         let keepAlive: Bool
         if let ka = plist["KeepAlive"] as? Bool {
             keepAlive = ka
@@ -87,7 +102,8 @@ enum LaunchAgentService {
             runAtLoad: runAtLoad,
             keepAlive: keepAlive,
             programPath: programPath,
-            programArguments: programArguments
+            programArguments: programArguments,
+            fileDate: fileDate
         )
     }
 }
